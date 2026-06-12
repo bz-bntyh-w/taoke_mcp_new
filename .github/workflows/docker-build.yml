@@ -43,48 +43,13 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            liuliang520500/taoke-mcp:latest
-            liuliang520500/taoke-mcp:${{ env.VERSION }}
+            bzbntyhw/tke-mcp:latest
+            bzbntyhw/tke-mcp:${{ env.VERSION }}
           # 添加镜像标签（元数据）
           labels: |
             org.opencontainers.image.title=淘客MCP服务
             org.opencontainers.image.description=支持淘宝、京东、拼多多的MCP服务
             org.opencontainers.image.version=${{ env.VERSION }}
-            org.opencontainers.image.vendor=liuliangzheng
+            org.opencontainers.image.vendor=bk
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      # 设置 Node.js 环境（用于发布到 npm）
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          registry-url: 'https://registry.npmjs.org'
-
-      # 发布到 npm
-      - name: Publish to npm
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      # 详细的构建摘要
-      - name: Build summary
-        run: |
-          echo "## ✅ 构建和发布成功" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**版本**: ${{ env.VERSION }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### 🐳 Docker 镜像" >> $GITHUB_STEP_SUMMARY
-          echo "**平台**: linux/amd64, linux/arm64" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "docker pull liuliang520500/taoke-mcp:latest" >> $GITHUB_STEP_SUMMARY
-          echo "docker pull liuliang520500/taoke-mcp:${{ env.VERSION }}" >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### 📦 npm 包" >> $GITHUB_STEP_SUMMARY
-          echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "npm install @liuliang520500/sinataoke_cn@${{ env.VERSION }}" >> $GITHUB_STEP_SUMMARY
-          echo "# 或" >> $GITHUB_STEP_SUMMARY
-          echo "npm install @liuliang520500/sinataoke_cn@latest" >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
